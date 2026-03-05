@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catalogo Serie TV</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('inVisione')">In visione</button>
+    <button onclick="showPage('daVedere')">Da vedere</button>
+    <button onclick="showPage('viste')">Viste</button>
+    <button onclick="showPage('inAggiornamento')">In aggiornamento</button>
+  </nav>
+
+  <section id="home" class="page active">
+    <h2>Serie in visione</h2>
+    <div id="moodboard"></div>
+  </section>
+
+  <section id="inVisione" class="page">
+    <h2>In visione</h2>
+    <form id="addInVisioneForm">
+      <input type="text" id="title" placeholder="Titolo" required />
+      <input type="number" id="stagione" placeholder="Stagione attuale" min="1" required />
+      <input type="number" id="totaleStagioni" placeholder="Totale stagioni" min="1" required />
+      <input type="number" id="episodio" placeholder="Ultimo episodio visto" min="0" required />
+      <input type="number" id="totaleEpisodi" placeholder="Totale episodi stagione" min="1" required />
+      <input type="text" id="piattaforma" placeholder="Piattaforma" required />
+      <input type="file" id="poster" accept="image/*" />
+      <button type="submit">Aggiungi / Aggiorna</button>
+    </form>
+    <div id="inVisioneList"></div>
+  </section>
+
+  <section id="daVedere" class="page">
+    <h2>Da vedere</h2>
+    <form id="addDaVedereForm">
+      <input type="text" id="daVedereTitle" placeholder="Titolo" required />
+      <input type="text" id="daVederePiattaforma" placeholder="Piattaforma" required />
+      <input type="date" id="daVedereData" required />
+      <input type="number" id="daVedereStagioni" placeholder="Numero stagioni" min="1" required />
+      <button type="submit">Aggiungi / Aggiorna</button>
+    </form>
+    <div class="search-sort">
+      <input type="text" id="daVedereSearch" placeholder="Cerca titolo..." />
+      <select id="daVedereSort">
+        <option value="id-asc">ID ↑</option>
+        <option value="id-desc">ID ↓</option>
+        <option value="title-asc">Titolo A-Z</option>
+        <option value="title-desc">Titolo Z-A</option>
+        <option value="piattaforma-asc">Piattaforma A-Z</option>
+        <option value="piattaforma-desc">Piattaforma Z-A</option>
+        <option value="data-asc">Data ↑</option>
+        <option value="data-desc">Data ↓</option>
+      </select>
+    </div>
+    <ul id="daVedereList"></ul>
+    <button onclick="pickRandomSerie()">Pesca una serie</button>
+  </section>
+
+  <section id="viste" class="page">
+    <h2>Viste</h2>
+    <form id="addVisteForm">
+      <input type="text" id="visteTitle" placeholder="Titolo" required />
+      <input type="text" id="vistePiattaforma" placeholder="Piattaforma" required />
+      <input type="number" id="visteStagioni" placeholder="Stagioni viste" min="1" required />
+      <button type="submit">Aggiungi / Aggiorna</button>
+    </form>
+    <div class="search-sort">
+      <input type="text" id="visteSearch" placeholder="Cerca titolo..." />
+    </div>
+    <ul id="visteList"></ul>
+  </section>
+
+  <section id="inAggiornamento" class="page">
+    <h2>In aggiornamento</h2>
+    <ul id="inAggiornamentoList"></ul>
+
+    <div class="note-box">
+      <h3>📝 Annotazioni personali</h3>
+      <textarea id="aggNote" placeholder="Scrivi qui appunti, ordini di visione, spin-off..."></textarea>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
